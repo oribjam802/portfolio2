@@ -15,13 +15,13 @@ const Projects: React.FC = () => {
         return (
           <div
             key={id}
-            className="relative snap-start w-full h-screen flex flex-col max-w-7xl mx-auto px-5 py-8 space-y-5 justify-center justify-center"
+            className="relative w-full h-screen flex flex-col max-w-7xl mx-auto px-5 py-8 space-y-5 justify-center justify-center"
           >
             <ProjectContents project={{ ...project, id }} />
           </div>
         )
       })}
-      <div className="relative snap-start w-full h-screen flex flex-col max-w-7xl mx-auto px-5 py-8 space-y-5 justify-center justify-center">
+      <div className="relative w-full h-screen flex flex-col max-w-7xl mx-auto px-5 py-8 space-y-5 justify-center justify-center">
         <ProjectContentsOther />
       </div>
     </>

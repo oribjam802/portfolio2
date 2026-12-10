@@ -39,6 +39,8 @@ module.exports = {
       animation: {
         'fade-in': 'fadeIn 0.6s ease-out',
         'slide-in': 'slideIn 0.6s ease-out',
+        'slide-line-up': 'slideLineUp 1.8s ease-in-out infinite',
+        'slide-line-down': 'slideLineDown 1.8s ease-in-out infinite',
       },
       keyframes: {
         fadeIn: {
@@ -48,6 +50,16 @@ module.exports = {
         slideIn: {
           '0%': { opacity: '0', transform: 'translateX(-20px)' },
           '100%': { opacity: '1', transform: 'translateX(0)' },
+        },
+        slideLineDown: {
+          '0%': { height: '0', top: '0' },
+          '30%': { height: '100%', top: '0' },
+          '100%': { height: '100%', top: '100%' },
+        },
+        slideLineUp: {
+          '0%': { height: '0', bottom: '0' },
+          '30%': { height: '100%', bottom: '0' },
+          '100%': { height: '100%', bottom: '100%' },
         },
       },
     },

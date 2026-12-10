@@ -2,6 +2,8 @@ import { ProjectType, ProjectId } from '@src/types/ProjectsQueriesType'
 
 const baseUrl = import.meta.env.BASE_URL
 
+export const NavigationLinks = ['PROFILE', 'WORKS', 'CONTACT']
+
 const ProjectQueries: Record<ProjectId, Omit<ProjectType, 'id'>> = {
   ucc: {
     corporateTitle: 'UCCホールディングス株式会社',

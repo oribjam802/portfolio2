@@ -2,23 +2,27 @@ import React, { useState } from 'react'
 import NavigationMenu from '@components/NavigationMenu'
 import clsx from 'clsx'
 
+import logo from '/images/img/img-logo.svg'
+
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen)
   }
-
   const closeMenu = () => {
     setIsMenuOpen(false)
   }
 
   return (
     <>
-      <header className="fixed top-0 right-0 z-20">
-        <div className="w-full flex flex-col justify-end items-end z-100">
+      <header className="flex justify-between items-center sm:w-full sm:h-32 py-4 sm:px-8 sm:py-8">
+        <div>
+          <img src={logo} alt="Logo" className="inline-block mx-auto w-20" />
+        </div>
+        <div className="w-full flex flex-col justify-end items-end sm:items-center">
           <button
-            className="flex flex-col justify-center items-center relative transition-all duration-300 box-border justify-items-end w-12 h-12 bg-gray-800 z-50"
+            className="sm:hidden flex flex-col justify-center items-center relative transition-all duration-300 box-border justify-items-end w-12 h-12 bg-gray-800 z-50"
             onClick={toggleMenu}
           >
             {[0, 1, 2].map(index => (
