@@ -10,9 +10,9 @@ const EmblaCarouselDotButton: React.FC<PropType> = props => {
     <button
       type="button"
       className={clsx(
-        'w-40 h-2 mx-1 transition-colors duration-200 shadow-lg -skew-x-12',
+        'w-4 h-4 transition-colors duration-200 shadow-lg rounded-full',
         restProps['aria-current']
-          ? 'bg-blue-500 border-blue-500 '
+          ? 'bg-black border-black '
           : 'bg-gray-200 hover:bg-blue-200'
       )}
       {...restProps}

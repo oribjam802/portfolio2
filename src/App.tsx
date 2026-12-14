@@ -4,7 +4,8 @@ import Header from '@components/Header'
 import Home from '@pages/Home'
 import Footer from '@components/Footer'
 import ProjectProvider from '@contexts/ProjectContext'
-import ScrollNavigation from './components/ScrollNavigation'
+import ScrollNavigation from '@components/ScrollNavigation'
+import Profiles from '@components/Profiles/Profiles'
 
 const App: React.FC = () => {
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -16,6 +17,7 @@ const App: React.FC = () => {
         <div ref={scrollRef} className="overflow-scroll h-screen space-y-10">
           <main>
             <Home />
+            <Profiles />
           </main>
           <Footer />
         </div>

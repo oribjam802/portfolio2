@@ -31,7 +31,7 @@ const Home: React.FC = () => {
         </div>
         <ScrollMouse />
       </section>
-      <WorksHeros />
+      {/* <WorksHeros /> */}
     </div>
   )
 }

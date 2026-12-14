@@ -12,7 +12,7 @@ const EmblaCarouselArrowButton: React.FC<Props> = props => {
   return (
     <button
       className={clsx(
-        'min-w-10 min-h-10 p-4 flex items-center justify-center duration-200',
+        'w-12 h-12 p-4 flex items-center justify-center duration-200 text-white',
         className,
         arrowType === 'prev' && 'rotate-0',
         arrowType === 'next' && 'rotate-180',
@@ -21,10 +21,16 @@ const EmblaCarouselArrowButton: React.FC<Props> = props => {
       disabled={disabled}
       {...restProps}
     >
-      <svg className="embla__button__svg" viewBox="0 0 532 532">
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        className="embla__button__svg"
+      >
         <path
+          d="M18.4102 16.59L13.8202 12L18.4102 7.41L17.0002 6L11.0002 12L17.0002 18L18.4102 16.59ZM8.00016 18L6.00016 18L6.00016 6L8.00016 6L8.00016 18Z"
           fill="currentColor"
-          d="M355.66 11.354c13.793-13.805 36.208-13.805 50.001 0 13.785 13.804 13.785 36.238 0 50.034L201.22 266l204.442 204.61c13.785 13.805 13.785 36.239 0 50.044-13.793 13.796-36.208 13.796-50.002 0a5994246.277 5994246.277 0 0 0-229.332-229.454 35.065 35.065 0 0 1-10.326-25.126c0-9.2 3.393-18.26 10.326-25.2C172.192 194.973 332.731 34.31 355.66 11.354Z"
         />
       </svg>
     </button>
