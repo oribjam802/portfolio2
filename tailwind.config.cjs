@@ -4,8 +4,9 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        NotoSans: ['Noto + Sans', 'sans-serif'],
+        ZenKaku: ['Zen Kaku Gothic New', 'sans-serif'],
         Rokkitt: ['Rokkitt', 'sans-serif'],
+        SchibstedGrotesk: ['Schibsted Grotesk', 'sans-serif'],
       },
       colors: {
         primary: {
@@ -41,8 +42,14 @@ module.exports = {
         'slide-in': 'slideIn 0.6s ease-out',
         'slide-line-up': 'slideLineUp 1.8s ease-in-out infinite',
         'slide-line-down': 'slideLineDown 1.8s ease-in-out infinite',
+        scroll: 'scroll 2s infinite',
       },
       keyframes: {
+        scroll: {
+          '0%': { opacity: '0', top: '30%' },
+          '50%': { opacity: '1' },
+          '100%': { opacity: '0', top: '60%' },
+        },
         fadeIn: {
           '0%': { opacity: '0', transform: 'translateY(20px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },

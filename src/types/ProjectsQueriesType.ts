@@ -3,6 +3,7 @@ export type ProjectId = 'ucc' | 'kyotoEternity' | 'navinavihoken'
 export type ProjectType = {
   corporateTitle: string
   corporateTitleEn: string
+  siteLang: string
   whet: string
   charge: string[]
   imgLogo: string

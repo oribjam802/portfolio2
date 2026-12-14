@@ -8,6 +8,7 @@ const ProjectQueries: Record<ProjectId, Omit<ProjectType, 'id'>> = {
   ucc: {
     corporateTitle: 'UCCホールディングス株式会社',
     corporateTitleEn: 'Ueshima Coffee',
+    siteLang: 'コーポレートサイト',
     whet: '2019/4~2021/1',
     charge: ['Direction/Plan', 'Code', 'Frontend Develop', 'Research'],
     imgLogo: `${baseUrl}images/logo/logo-ucc.svg`,
@@ -70,6 +71,7 @@ const ProjectQueries: Record<ProjectId, Omit<ProjectType, 'id'>> = {
   navinavihoken: {
     corporateTitle: 'ナビナビ保険',
     corporateTitleEn: 'AteamFinargy',
+    siteLang: 'コーポレートサイト',
     whet: '2021/1~2025/8',
     charge: [
       'Direction/Plan',
@@ -134,6 +136,7 @@ const ProjectQueries: Record<ProjectId, Omit<ProjectType, 'id'>> = {
   kyotoEternity: {
     corporateTitle: '株式会社京都エタニティ',
     corporateTitleEn: 'Kyoto Eternity',
+    siteLang: 'コーポレートサイト',
     whet: '2014/10~2018/1',
     charge: [
       'SalesProduce',

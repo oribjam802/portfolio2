@@ -1,7 +1,7 @@
 import React from 'react'
 import ProjectOtherQueries from '@src/constants/ProjectOtherQueries'
 import HeadingTitle from '@components/HeadingTitle'
-import ScrollIcon from '@components/ScrollIcon'
+import ScrollIcon from '@/components/Scrollcon'
 
 const ProjectContents: React.FC = () => {
   return (
