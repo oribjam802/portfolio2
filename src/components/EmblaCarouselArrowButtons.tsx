@@ -12,7 +12,7 @@ const EmblaCarouselArrowButton: React.FC<Props> = props => {
   return (
     <button
       className={clsx(
-        'w-12 h-12 p-4 flex items-center justify-center duration-200 text-white',
+        'w-10 h-10 p-3 flex items-center justify-center duration-200 text-white',
         className,
         arrowType === 'prev' && 'rotate-0',
         arrowType === 'next' && 'rotate-180',

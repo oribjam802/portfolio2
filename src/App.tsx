@@ -15,7 +15,7 @@ const App: React.FC = () => {
       <div className="relative">
         <Header />
         <div ref={scrollRef} className="overflow-scroll h-screen space-y-10">
-          <main>
+          <main className="space-y-14">
             <Home />
             <Profiles />
           </main>

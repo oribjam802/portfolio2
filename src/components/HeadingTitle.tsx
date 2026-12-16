@@ -23,6 +23,31 @@ const HeadingTitle: React.FC<Props> = ({
   if (headingType === 'h2') {
     return (
       <div className="space-y-3 tracking-extraWide">
+        <div className="tracking-extraWide text-sm text-gray-700 font-SchibstedGrotesk space-x-8">
+          <span>{indexNumber}</span>
+          <span>{titleEn}</span>
+        </div>
+        <h2 className="text-xl font-bold">{title}</h2>
+        {siteLang ||
+          (whet && (
+            <div className="flex justify-between gap-3">
+              {siteLang && (
+                <div className="tracking-extraWide text-sm text-gray-700 ">
+                  {siteLang}
+                </div>
+              )}
+              {whet && (
+                <div className="tracking-extraWide text-sm text-gray-700 font-SchibstedGrotesk">
+                  {whet}
+                </div>
+              )}
+            </div>
+          ))}
+      </div>
+    )
+  } else if (headingType === 'h3') {
+    return (
+      <div className="space-y-3 tracking-extraWide">
         <div className="tracking-extraWide text-sm text-gray-700 font-SchibstedGrotesk">
           {indexNumber}
         </div>
@@ -40,13 +65,6 @@ const HeadingTitle: React.FC<Props> = ({
           )}
         </div>
       </div>
-    )
-  } else if (headingType === 'h3') {
-    return (
-      <h3 className="space-x-2 text-sm border-b border-gray-300 pb-1 text-gray-500 flex justify-between">
-        <span className="text-sm text-gray-500">{title}</span>
-        <span className="text-sm text-gray-500 capitalize">{titleEn}</span>
-      </h3>
     )
   } else {
     return null

@@ -49,13 +49,13 @@ const EmblaCarouselWrap: React.FC<Props> = ({
           {showArrows && (
             <>
               <EmblaCarouselArrowButton
-                className="bg-black w-12 h-12 backdrop-blur-lg absolute top-0 bottom-0 my-auto -left-10 z-20"
+                className="bg-black w-12 h-12 backdrop-blur-lg absolute top-0 bottom-0 my-auto -left-16 z-20"
                 arrowType="prev"
                 onClick={onPrevButtonClick}
                 disabled={prevBtnDisabled}
               />
               <EmblaCarouselArrowButton
-                className="bg-black w-12 h-12 backdrop-blur-lg absolute top-0 bottom-0 my-auto -right-10 z-20"
+                className="bg-black w-12 h-12 backdrop-blur-lg absolute top-0 bottom-0 my-auto -right-16 z-20"
                 arrowType="next"
                 onClick={onNextButtonClick}
                 disabled={nextBtnDisabled}
@@ -63,7 +63,7 @@ const EmblaCarouselWrap: React.FC<Props> = ({
             </>
           )}
           {showDotButton && (
-            <div className="absolute -bottom-3 inset-x-0 mx-auto transform max-w-md flex justify-center items-center space-x-8">
+            <div className="absolute -bottom-20 inset-x-0 mx-auto transform max-w-md flex justify-center items-center space-x-8">
               {scrollSnaps.map((_, index) => (
                 <EmblaCarouselDotButton
                   key={index}
