@@ -1,4 +1,5 @@
 import React from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import ProjectQueries, { NavigationLinks } from '@src/constants/ProjectQueries'
 import { createLinkClickHandler } from '@src/utils/scrollUtils'
 
@@ -8,38 +9,42 @@ type Props = {
 }
 
 const NavigationMenu: React.FC<Props> = ({ isMenuOpen, onMenuClose }) => {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const isHome = location.pathname === '/'
   const handleLinkClick = createLinkClickHandler(onMenuClose)
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    if (isHome) {
+      handleLinkClick(e, sectionId)
+    } else {
+      e.preventDefault()
+      onMenuClose()
+      navigate(`/#${sectionId}`)
+    }
+  }
+
   return (
     <>
       <nav className="flex justify-end items-center w-full font-Rokkitt">
         <ul className="flex flex-row justify-center items-center space-x-8 px-4 gap-3">
-          <li className="flex items-center justify-start">
-            {/* <a
-                href={`#${navigationLink}`}
-                onClick={e => handleLinkClick(e, id)}
-                className="text-gray-700 hover:text-blue-600 transition-colors pl-3cursor-pointer"
-              > */}
-            PROFILE
-            {/* </a> */}
-          </li>
-          <li className="flex items-center justify-start">
-            {/* <a
-                href={`#${navigationLink}`}
-                onClick={e => handleLinkClick(e, id)}
-                className="text-gray-700 hover:text-blue-600 transition-colors pl-3cursor-pointer"
-              > */}
-            WORKS
-            {/* </a> */}
-          </li>
-          <li className="flex items-center justify-start">
-            {/* <a
-                href={`#${navigationLink}`}
-                onClick={e => handleLinkClick(e, id)}
-                className="text-gray-700 hover:text-blue-600 transition-colors pl-3cursor-pointer"
-              > */}
-            CONTACT
-            {/* </a> */}
-          </li>
+          {NavigationLinks.map(label => {
+            const sectionId = label.toLowerCase()
+            return (
+              <li key={label} className="flex items-center justify-start">
+                <a
+                  href={`/#${sectionId}`}
+                  onClick={e => handleNavClick(e, sectionId)}
+                  className="text-gray-700 hover:text-blue-600 transition-colors pl-3 cursor-pointer font-SchibstedGrotesk"
+                >
+                  {label}
+                </a>
+              </li>
+            )
+          })}
         </ul>
       </nav>
       {isMenuOpen && (

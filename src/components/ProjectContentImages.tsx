@@ -1,7 +1,7 @@
 import React from 'react'
 import clsx from 'clsx'
 import { ProjectsQueriesType } from '@src/types/ProjectsQueriesType'
-import ScrollIcon from '@/components/Scrollcon'
+import ScrollIcon from '@components/Scrollcon'
 import SkillLists from '@components/SkillLists'
 
 type Props = {

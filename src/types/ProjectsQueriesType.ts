@@ -1,4 +1,12 @@
-export type ProjectId = 'ucc' | 'kyotoEternity' | 'navinavihoken'
+export type ProjectId =
+  | 'ucc'
+  | 'kyotoEternity'
+  | 'navinavihoken'
+  | 'navikuru'
+  | 'aqualox'
+  | 'kanpaikobe'
+  | 'loccitane'
+  | 'seibo'
 
 export type ProjectType = {
   corporateTitle: string
@@ -7,8 +15,9 @@ export type ProjectType = {
   whet: string
   charge: string[]
   imgLogo: string
-  images: string[]
-  link: string
+  imgHero: string
+  images?: string[]
+  link?: string
   goalTitle: string[]
   goalDescription: string[]
   technologies: string[]

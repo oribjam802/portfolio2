@@ -7,7 +7,10 @@ import Policy from '@components/Profiles/Policy'
 
 const Profiles: React.FC = () => {
   return (
-    <section className="relative w-full flex flex-col max-w-7xl mx-auto px-16 py-8 space-y-5 justify-center">
+    <section
+      id="profile"
+      className="relative w-full flex flex-col max-w-7xl mx-auto px-16 py-8 space-y-5 justify-center"
+    >
       <EmblaCarouselWrap
         loop={false}
         align="start"

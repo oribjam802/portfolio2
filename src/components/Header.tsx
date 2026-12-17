@@ -16,7 +16,7 @@ const Header: React.FC = () => {
 
   return (
     <>
-      <header className="flex justify-between items-center sm:w-full sm:h-32 py-4 sm:px-8 sm:py-8">
+      <header className="flex justify-between items-center sm:w-full sm:h-24 py-4 sm:px-8">
         <div>
           <img src={logo} alt="Logo" className="inline-block mx-auto w-20" />
         </div>

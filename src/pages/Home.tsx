@@ -1,7 +1,5 @@
 import React from 'react'
 import ScrollMouse from '@/components/ScrollMouse'
-import WorksHeros from '@/components/WorksHero/WorksHeros'
-
 import gitHubLogo from '/images/img/icon-github.svg'
 
 const Home: React.FC = () => {
