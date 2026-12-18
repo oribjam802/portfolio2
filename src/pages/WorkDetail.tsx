@@ -1,5 +1,5 @@
 import React from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link, useNavigate } from 'react-router-dom'
 import { useProject } from '@contexts/ProjectContext'
 import { ProjectId } from '@src/types/ProjectsQueriesType'
 import HeadingTitle from '@components/HeadingTitle'
@@ -9,6 +9,14 @@ import SkillLists from '@components/SkillLists'
 const WorkDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>()
   const { getProjectById } = useProject()
+  const navigate = useNavigate()
+
+  const handleBackToWorks = () => {
+    navigate('/')
+    setTimeout(() => {
+      document.getElementById('works')?.scrollIntoView({ behavior: 'smooth' })
+    }, 50)
+  }
 
   const project = id ? getProjectById(id as ProjectId) : undefined
 
@@ -16,42 +24,33 @@ const WorkDetail: React.FC = () => {
     return (
       <div className="flex flex-col items-center justify-center h-screen space-y-4">
         <p className="text-gray-500">プロジェクトが見つかりませんでした。</p>
-        <Link to="/" className="text-sm underline text-gray-700">
+        <button
+          onClick={handleBackToWorks}
+          className="text-sm underline text-gray-700"
+        >
           ← トップへ戻る
-        </Link>
+        </button>
       </div>
     )
   }
 
   return (
-    <main className="w-full max-w-4xl mx-auto px-6 md:px-16 py-12 space-y-20">
+    <main className="w-full max-w-7xl mx-auto px-6 md:px-16 py-12 space-y-20">
       {/* 戻るリンク */}
-      <Link
-        to="/"
+      <button
+        onClick={handleBackToWorks}
         className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors"
       >
         ← 一覧へ戻る
-      </Link>
-
-      {/* ── Section 1: Overview ── */}
+      </button>
       <section className="space-y-8">
         <div className="flex items-start justify-between gap-6">
           <HeadingTitle
+            index={1}
             title={project.corporateTitle}
             headingType="h2"
-            titleEn={project.corporateTitleEn}
-            whet={project.whet}
-            siteLang={project.siteLang}
+            titleEn="WORKS"
           />
-          <img
-            src={project.imgLogo}
-            alt={`${project.corporateTitle}のロゴ`}
-            className="h-10 max-w-28 object-contain shrink-0"
-          />
-        </div>
-
-        <div className="space-y-3">
-          <SkillLists skills={project.charge} />
           {project.link && (
             <a
               href={project.link}
@@ -63,22 +62,19 @@ const WorkDetail: React.FC = () => {
             </a>
           )}
         </div>
-
-        {/* 画像グリッド */}
-        <div className="overflow-x-auto">
-          <div className="flex gap-4 pb-2">
-            {(Array.isArray(project.images) ? project.images : [project.images]).map(
-              (src, i) => (
-                <figure key={i} className="shrink-0 w-64 md:w-80 rounded-xl overflow-hidden">
-                  <img
-                    src={src}
-                    alt={`${project.corporateTitle} イメージ${i + 1}`}
-                    className="w-full h-48 object-cover"
-                  />
-                </figure>
-              )
-            )}
-          </div>
+        <div className="grid grid-cols-4 gap-4">
+          {(Array.isArray(project.images)
+            ? project.images
+            : [project.images]
+          ).map((src, i) => (
+            <figure key={i} className="rounded-xl">
+              <img
+                src={src}
+                alt={`${project.corporateTitle} イメージ${i + 1}`}
+                className="w-full h-48 object-cover"
+              />
+            </figure>
+          ))}
         </div>
       </section>
 

@@ -17,6 +17,7 @@ export type ProjectType = {
   imgLogo: string
   imgHero: string
   images?: string[]
+  slug?: string
   link?: string
   goalTitle: string[]
   goalDescription: string[]

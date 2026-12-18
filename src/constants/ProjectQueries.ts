@@ -6,6 +6,7 @@ export const NavigationLinks = ['PROFILE', 'WORKS']
 
 const ProjectQueries: Record<ProjectId, Omit<ProjectType, 'id'>> = {
   ucc: {
+    slug: 'ucc',
     corporateTitle: 'UCCホールディングス株式会社',
     corporateTitleEn: 'Ueshima Coffee',
     siteLang: 'コーポレートサイト',
@@ -70,6 +71,7 @@ const ProjectQueries: Record<ProjectId, Omit<ProjectType, 'id'>> = {
     ],
   },
   navinavihoken: {
+    slug: 'navinavihoken',
     corporateTitle: 'ナビナビ保険',
     corporateTitleEn: 'AteamFinargy',
     siteLang: 'コーポレートサイト',
@@ -136,6 +138,7 @@ const ProjectQueries: Record<ProjectId, Omit<ProjectType, 'id'>> = {
     ],
   },
   kyotoEternity: {
+    slug: 'kyotoEternity',
     corporateTitle: '株式会社京都エタニティ',
     corporateTitleEn: 'Kyoto Eternity',
     siteLang: 'コーポレートサイト',
